@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>King of the Road — Book Cover Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #0a0c0f;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', sans-serif;
+  padding: 40px 20px;
+}
+
+.cover {
+  width: 400px;
+  height: 600px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.9), 0 0 0 1px rgba(212,168,67,0.25);
+}
+
+/* Real truck photo as background — centered on the truck */
+.truck-photo {
+  position: absolute;
+  inset: 0;
+  background: url('truck.jpg') center 55% / cover no-repeat;
+  transform: scale(1.05);
+}
+
+/* Dark vignette overlay to deepen edges and push text forward */
+.vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 100% 100% at 50% 50%,
+      transparent 20%,
+      rgba(0,0,0,0.45) 65%,
+      rgba(0,0,0,0.85) 100%
+    );
+}
+
+/* Heavy dark overlay at top for badge + title legibility */
+.overlay-top {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 20%;
+  background: linear-gradient(180deg, rgba(0,0,0,0.82) 0%, transparent 100%);
+}
+
+/* Heavy dark overlay at bottom for text legibility */
+.overlay-bottom {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 52%;
+  background: linear-gradient(0deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.6) 55%, transparent 100%);
+}
+
+/* Subtle color grade — teal/cold tone to match reference photo */
+.color-grade {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 20, 35, 0.25);
+  mix-blend-mode: multiply;
+}
+
+/* ── ACCENT LINES ── */
+.accent-top {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent 0%, #D4A843 30%, #F5C842 50%, #D4A843 70%, transparent 100%);
+  z-index: 10;
+}
+.accent-bottom {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent 0%, #D4A843 30%, #F5C842 50%, #D4A843 70%, transparent 100%);
+  z-index: 10;
+}
+
+/* ── BADGE ── */
+.top-badge {
+  position: absolute;
+  top: 16px;
+  left: 0; right: 0;
+  text-align: center;
+  z-index: 10;
+}
+
+.top-badge span {
+  display: inline-block;
+  background: rgba(212,168,67,0.12);
+  border: 1px solid rgba(212,168,67,0.4);
+  color: #D4A843;
+  font-size: 7px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 4px 14px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+}
+
+/* ── TEXT CONTENT ── */
+.content {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 16px 28px 22px;
+  text-align: center;
+  z-index: 10;
+}
+
+.crown-line {
+  font-size: 8.5px;
+  letter-spacing: 4px;
+  color: rgba(212,168,67,0.85);
+  text-transform: uppercase;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 56px;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow:
+    0 2px 20px rgba(0,0,0,0.95),
+    0 0 60px rgba(0,0,0,0.8),
+    0 0 80px rgba(212,168,67,0.15);
+  margin-bottom: 2px;
+}
+
+.title-of {
+  font-size: 24px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.65);
+  letter-spacing: 10px;
+  display: block;
+  line-height: 1;
+  margin-top: -6px;
+  margin-bottom: -6px;
+}
+
+.divider {
+  width: 50px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #D4A843, transparent);
+  margin: 10px auto;
+}
+
+.subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.82);
+  line-height: 1.6;
+  letter-spacing: 0.3px;
+  margin-bottom: 8px;
+}
+
+.tagline {
+  font-family: 'Inter', sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  color: #D4A843;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.author-rule {
+  width: 36px;
+  height: 1px;
+  background: rgba(212,168,67,0.35);
+  margin: 0 auto 6px;
+}
+
+.author {
+  font-family: 'Inter', sans-serif;
+  font-size: 8.5px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+</style>
+</head>
+<body>
+<div class="cover">
+
+  <!-- Real truck photo -->
+  <div class="truck-photo"></div>
+
+  <!-- Color grading -->
+  <div class="color-grade"></div>
+
+  <!-- Overlays -->
+  <div class="vignette"></div>
+  <div class="overlay-top"></div>
+  <div class="overlay-bottom"></div>
+
+  <!-- Accent lines -->
+  <div class="accent-top"></div>
+  <div class="accent-bottom"></div>
+
+  <!-- Badge -->
+  <div class="top-badge">
+    <span>The Owner-Operator's Complete Guide</span>
+  </div>
+
+  <!-- Text -->
+  <div class="content">
+    
+    <div class="title">
+      <span style="display:block;line-height:1;">KING</span>
+      <span class="title-of" style="display:block;line-height:1;margin:0;">OF THE</span>
+      <span style="display:block;line-height:1;margin-top:-4px;">ROAD</span>
+    </div>
+    <div class="divider"></div>
+    <div class="subtitle">The Complete Guide to Building a<br>Trucking Empire from Zero</div>
+    <div class="tagline">Real Numbers. Real Strategies. No BS.</div>
+    <div class="author-rule"></div>
+    <div class="author">By Kyle Anderson</div>
+  </div>
+
+</div>
+</body>
+</html>

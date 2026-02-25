@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>King of the Road — Back Cover</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #0a0c0f;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', sans-serif;
+  padding: 40px 20px;
+  gap: 40px;
+}
+
+.label {
+  color: rgba(212,168,67,0.6);
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-weight: 600;
+  text-align: center;
+}
+
+.cover {
+  width: 400px;
+  height: 600px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #060a10;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.9), 0 0 0 1px rgba(212,168,67,0.2);
+}
+
+/* Background — dark, subtle truck photo very faded */
+.bg-photo {
+  position: absolute;
+  inset: 0;
+  background: url('truck.jpg') center 50% / cover no-repeat;
+  opacity: 0.06;
+  filter: blur(4px);
+}
+
+.bg-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #06090f 0%, #08101a 40%, #060a10 100%);
+}
+
+/* Accent lines */
+.accent-top {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #D4A843, #F5C842, #D4A843, transparent);
+  z-index: 10;
+}
+.accent-bottom {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #D4A843, #F5C842, #D4A843, transparent);
+  z-index: 10;
+}
+
+/* Left spine accent */
+.spine-line {
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 4px;
+  background: linear-gradient(180deg, transparent, #D4A843, #F5C842, #D4A843, transparent);
+}
+
+/* Content */
+.content {
+  position: absolute;
+  inset: 0;
+  padding: 28px 28px 24px;
+  display: flex;
+  flex-direction: column;
+  z-index: 5;
+}
+
+/* Top: badge */
+.badge {
+  display: inline-block;
+  border: 1px solid rgba(212,168,67,0.35);
+  background: rgba(212,168,67,0.08);
+  color: #D4A843;
+  font-size: 7px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  font-weight: 600;
+  align-self: flex-start;
+  margin-bottom: 18px;
+}
+
+/* Hook headline */
+.hook {
+  font-family: 'Oswald', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: #fff;
+  text-transform: uppercase;
+  line-height: 1.1;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.hook span { color: #D4A843; }
+
+.hook-rule {
+  width: 40px;
+  height: 2px;
+  background: #D4A843;
+  margin-bottom: 14px;
+}
+
+/* Back cover copy */
+.copy {
+  font-size: 11.5px;
+  color: rgba(232,232,232,0.78);
+  line-height: 1.75;
+  margin-bottom: 18px;
+}
+
+/* Bullet points */
+.bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+
+.bullet {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 11px;
+  color: rgba(232,232,232,0.75);
+  line-height: 1.4;
+}
+
+.bullet-dot {
+  width: 5px;
+  height: 5px;
+  background: #D4A843;
+  border-radius: 50%;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+/* Divider */
+.mid-rule {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(212,168,67,0.4), transparent);
+  margin-bottom: 16px;
+}
+
+/* Author bio */
+.author-block {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.author-avatar {
+  width: 70px;
+  height: 70px;
+  border: 2px solid #D4A843;
+  border-radius: 50%;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.author-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.author-text {}
+
+.author-name {
+  font-family: 'Oswald', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 3px;
+}
+
+.author-bio {
+  font-size: 10px;
+  color: rgba(232,232,232,0.55);
+  line-height: 1.5;
+}
+
+/* Bottom bar */
+.bottom-bar {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.website {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #D4A843;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.barcode-placeholder {
+  text-align: right;
+}
+
+.barcode-box {
+  width: 58px;
+  height: 36px;
+  background: #fff;
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 4px 5px;
+  margin-bottom: 3px;
+}
+
+.bar {
+  height: 20px;
+  background: #000;
+  border-radius: 0;
+  flex-shrink: 0;
+}
+
+.barcode-label {
+  font-size: 7px;
+  color: rgba(232,232,232,0.3);
+  letter-spacing: 1px;
+  text-align: right;
+}
+
+.price-tag {
+  font-family: 'Oswald', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 1px;
+  text-align: right;
+  margin-bottom: 4px;
+}
+</style>
+</head>
+<body>
+
+<div class="label">Front Cover</div>
+
+<!-- FRONT COVER (mini preview) -->
+<div style="width:200px; height:300px; position:relative; overflow:hidden; border-radius:3px; box-shadow:0 20px 50px rgba(0,0,0,0.8), 0 0 0 1px rgba(212,168,67,0.2);">
+  <div style="position:absolute;inset:0;background:url('truck.jpg') center 50%/cover no-repeat;"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.5) 0%,transparent 30%,transparent 40%,rgba(0,0,0,0.85) 100%);"></div>
+  <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#D4A843,#F5C842,#D4A843,transparent);"></div>
+  <div style="position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#D4A843,#F5C842,#D4A843,transparent);"></div>
+  <div style="position:absolute;bottom:12px;left:0;right:0;text-align:center;">
+    <div style="font-family:'Oswald',sans-serif;font-size:26px;font-weight:800;color:#fff;line-height:0.9;text-transform:uppercase;letter-spacing:1px;">KING<br><span style="font-size:12px;color:rgba(255,255,255,0.55);letter-spacing:5px;">OF THE</span><br>ROAD</div>
+    <div style="width:24px;height:1px;background:#D4A843;margin:5px auto;"></div>
+    <div style="font-size:5.5px;color:rgba(255,255,255,0.7);letter-spacing:0.3px;">The Complete Guide to Building a Trucking Empire</div>
+    <div style="font-size:5px;color:#D4A843;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;margin-top:3px;">Real Numbers. Real Strategies. No BS.</div>
+  </div>
+</div>
+
+<div class="label" style="margin-top:20px;">Back Cover</div>
+
+<!-- BACK COVER -->
+<div class="cover">
+  <div class="bg-photo"></div>
+  <div class="bg-gradient"></div>
+  <div class="accent-top"></div>
+  <div class="accent-bottom"></div>
+  <div class="spine-line"></div>
+
+  <div class="content">
+    <div class="badge">The Owner-Operator's Complete Guide</div>
+
+    <div class="hook">The Road to Wealth<br><span>Is Paved in Asphalt.</span></div>
+    <div class="hook-rule"></div>
+
+    <p class="copy">
+      The US trucking industry moves $940 billion a year. Owner-operators who know what they're doing clear $150,000 or more annually. Most people never get there — not because they lack the drive, but because nobody gave them the roadmap.
+    </p>
+    <p class="copy" style="margin-bottom:14px;">
+      King of the Road is that roadmap. Twenty chapters. Real numbers. No theory, no filler — just the exact steps to go from zero to running your own trucking operation.
+    </p>
+
+    <div class="bullets">
+      <div class="bullet"><div class="bullet-dot"></div><span>How to get your CDL, DOT authority, and MC number — fast</span></div>
+      <div class="bullet"><div class="bullet-dot"></div><span>What trucks and trailers to buy, and how to finance them</span></div>
+      <div class="bullet"><div class="bullet-dot"></div><span>Where the loads are and exactly what to charge</span></div>
+      <div class="bullet"><div class="bullet-dot"></div><span>How to cut your fuel bill, handle taxes, and stay compliant</span></div>
+      <div class="bullet"><div class="bullet-dot"></div><span>How to scale from one truck to five — and beyond</span></div>
+    </div>
+
+    <div class="mid-rule"></div>
+
+    <div class="author-block">
+      <div class="author-avatar"><img src="kyle.jpg" alt="Kyle Anderson"></div>
+      <div class="author-text">
+        <div class="author-name">Kyle Anderson</div>
+        <div class="author-bio">Entrepreneur, business builder, and operator. Kyle Anderson writes for the people who are done waiting and ready to build something real.</div>
+      </div>
+    </div>
+
+    <div class="bottom-bar">
+      <div class="website">kingoftheroadbook.com</div>
+      <div class="barcode-placeholder">
+        <div class="price-tag">$24.99</div>
+        <div class="barcode-box">
+          <div style="display:flex;gap:1px;align-items:flex-end;height:20px;">
+            <div class="bar" style="width:2px;"></div><div class="bar" style="width:1px;"></div><div class="bar" style="width:3px;"></div><div class="bar" style="width:1px;"></div><div class="bar" style="width:2px;"></div><div class="bar" style="width:1px;"></div><div class="bar" style="width:2px;"></div><div class="bar" style="width:3px;"></div><div class="bar" style="width:1px;"></div><div class="bar" style="width:2px;"></div><div class="bar" style="width:1px;"></div><div class="bar" style="width:3px;"></div><div class="bar" style="width:1px;"></div><div class="bar" style="width:2px;"></div><div class="bar" style="width:1px;"></div><div class="bar" style="width:2px;"></div>
+          </div>
+        </div>
+        <div class="barcode-label">ISBN placeholder</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
